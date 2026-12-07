@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aula Digital Comunitaria Conecta y Aprende: una propuesta para acercar la tecnología y la inteligencia artificial a más personas.">
+  <meta name="theme-color" content="#102a43">
+  <title>Conecta y Aprende | Aula Digital Comunitaria</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --navy-2: #173f5f;
+      --teal: #087f8c;
+      --teal-light: #e6f5f4;
+      --orange: #f4a340;
+      --ink: #203443;
+      --muted: #657786;
+      --paper: #f7fafb;
+      --white: #ffffff;
+      --line: #e4ebef;
+      --shadow: 0 18px 45px rgba(16, 42, 67, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(228,235,239,.9);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; color: var(--navy); letter-spacing: -.4px; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; color: white; background: var(--teal); box-shadow: 0 7px 18px rgba(8,127,140,.22); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #4d6271; font-size: 13px; font-weight: 700; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--teal); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 12px 19px; background: var(--teal); color: white; font-weight: 800; font-size: 13px; cursor: pointer; transition: .2s ease; }
+    .nav-cta:hover, .btn:hover { background: #066c77; transform: translateY(-2px); }
+    .btn.secondary { color: var(--navy); background: white; border: 1px solid var(--line); }
+    .btn.secondary:hover { background: #f1f7f8; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 12px; width: 43px; height: 43px; color: var(--navy); cursor: pointer; }
+    .hero { overflow: hidden; position: relative; padding: 76px 0 84px; background: radial-gradient(circle at 85% 18%, rgba(244,163,64,.16), transparent 26%), linear-gradient(135deg, #edf7f7 0%, #f8fbfc 55%, #fff8ee 100%); }
+    .hero::before { content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(8,127,140,.10); border-radius: 50%; right: -180px; bottom: -280px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 17px; color: var(--teal); font-size: 11px; font-weight: 900; letter-spacing: 1.3px; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--orange); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 660px; margin-bottom: 20px; color: var(--navy); font-size: clamp(42px, 5.6vw, 67px); line-height: 1.03; letter-spacing: -2.7px; }
+    h1 span { color: var(--teal); }
+    .hero-copy { max-width: 570px; color: #536a79; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-note { margin-top: 23px; color: #6c7f8b; font-size: 12px; }
+    .hero-art { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .art-card { width: min(100%, 470px); position: relative; padding: 24px; border: 1px solid rgba(255,255,255,.85); border-radius: 30px; background: rgba(255,255,255,.78); box-shadow: 0 24px 70px rgba(16,42,67,.13); transform: rotate(1.5deg); }
+    .art-screen { overflow: hidden; padding: 13px; border-radius: 19px; background: var(--navy); }
+    .screen-top { display: flex; gap: 5px; padding: 2px 0 12px; }
+    .screen-top i { width: 7px; height: 7px; border-radius: 50%; background: #8da4b6; }
+    .screen-content { min-height: 235px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 17px; border-radius: 12px; background: #f0f7f8; }
+    .screen-panel { border-radius: 13px; padding: 15px; background: white; }
+    .screen-panel.primary { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #e0f2f1; }
+    .screen-line { height: 7px; border-radius: 8px; margin: 9px 0; background: #d9e5ea; }
+    .screen-line.short { width: 58%; }
+    .screen-chip { width: 43px; height: 43px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; color: white; background: var(--teal); }
+    .screen-tile { height: 76px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border-radius: 12px; color: var(--teal); background: #f4f8fa; font-size: 10px; font-weight: 800; }
+    .screen-tile b { font-size: 21px; }
+    .art-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 5px 0; color: var(--navy); font-size: 12px; font-weight: 800; }
+    .art-caption span:last-child { color: var(--teal); }
+    .float-tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: var(--shadow); color: var(--navy); font-size: 12px; font-weight: 800; }
+    .float-tag.one { top: 32px; right: -7px; }
+    .float-tag.two { bottom: 19px; left: -25px; }
+    .float-tag b { color: var(--teal); font-size: 18px; }
+    .section { padding: 82px 0; }
+    .section.white { background: white; }
+    .section-head { max-width: 690px; margin: 0 auto 42px; text-align: center; }
+    .section-head .eyebrow { justify-content: center; }
+    h2 { margin-bottom: 13px; color: var(--navy); font-size: clamp(29px, 3.5vw, 42px); line-height: 1.14; letter-spacing: -1.2px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+    .problem-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 28px; align-items: stretch; }
+    .problem-card { padding: 31px; border-radius: var(--radius); background: var(--navy); color: white; }
+    .problem-card .icon-large { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 27px; border-radius: 16px; color: var(--navy); background: var(--orange); font-size: 25px; }
+    .problem-card h3 { margin-bottom: 12px; font-size: 24px; line-height: 1.2; }
+    .problem-card p { margin-bottom: 0; color: #d3e0e8; font-size: 14px; }
+    .problem-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .mini-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .mini-card .mini-icon { color: var(--teal); font-size: 22px; }
+    .mini-card h3 { margin: 10px 0 6px; color: var(--navy); font-size: 16px; }
+    .mini-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .solution-banner { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center; padding: 32px; border-radius: 24px; background: var(--teal-light); }
+    .solution-banner h3 { margin-bottom: 8px; color: var(--navy); font-size: 24px; }
+    .solution-banner p { max-width: 730px; margin: 0; color: #4f6d76; font-size: 14px; }
+    .solution-symbol { width: 75px; height: 75px; display: grid; place-items: center; border-radius: 23px; color: white; background: var(--teal); font-size: 34px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+    .step { position: relative; padding: 24px 21px; border: 1px solid var(--line); border-radius: 18px; background: white; counter-increment: step; }
+    .step::before { content: "0" counter(step); display: inline-flex; margin-bottom: 18px; color: var(--orange); font-size: 13px; font-weight: 900; letter-spacing: 1px; }
+    .step h3 { margin-bottom: 8px; color: var(--navy); font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .course-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; color: #526775; background: white; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--teal); color: white; background: var(--teal); }
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .course { padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: white; transition: .2s ease; }
+    .course:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .course[hidden] { display: none; }
+    .course-icon { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 14px; color: var(--teal); background: var(--teal-light); font-size: 22px; }
+    .course-tag { color: #b16d16; font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    .course h3 { margin: 7px 0 8px; color: var(--navy); font-size: 17px; }
+    .course p { min-height: 61px; margin-bottom: 15px; color: var(--muted); font-size: 12px; }
+    .course-meta { display: flex; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1px solid var(--line); color: #70818c; font-size: 11px; font-weight: 700; }
+    .activity-wrap { display: grid; grid-template-columns: .86fr 1.14fr; gap: 25px; align-items: start; }
+    .activity-intro { padding: 13px 0; }
+    .activity-intro h3 { margin-bottom: 11px; color: var(--navy); font-size: 26px; line-height: 1.2; }
+    .activity-intro p { color: var(--muted); font-size: 14px; }
+    .tip { display: flex; gap: 11px; align-items: flex-start; margin-top: 20px; padding: 15px; border-radius: 14px; color: #4d6972; background: #eaf5f4; font-size: 12px; }
+    .tip b { color: var(--teal); }
+    .generator { padding: 27px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: var(--shadow); }
+    .generator label { display: block; margin-bottom: 7px; color: var(--navy); font-size: 12px; font-weight: 800; }
+    .generator input, .generator select { width: 100%; margin-bottom: 16px; padding: 12px 13px; border: 1px solid #d9e3e8; border-radius: 11px; outline: none; color: var(--ink); background: #fbfdfe; font-size: 13px; }
+    .generator input:focus, .generator select:focus, .interest-form input:focus, .interest-form select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,127,140,.12); }
+    .output { display: none; margin-top: 18px; padding: 17px; border-radius: 13px; background: #f2f7f8; }
+    .output.show { display: block; }
+    .output strong { display: block; margin-bottom: 7px; color: var(--navy); font-size: 12px; }
+    .output p { margin: 0 0 13px; color: #526775; white-space: pre-wrap; font-size: 12px; }
+    .small-btn { border: 0; padding: 8px 12px; border-radius: 9px; color: white; background: var(--navy-2); font-size: 11px; font-weight: 800; cursor: pointer; }
+    .resources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .resource-card { padding: 27px; border: 1px solid var(--line); border-radius: 21px; background: white; }
+    .resource-title { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+    .resource-title .resource-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; color: white; background: var(--navy); font-size: 22px; }
+    .resource-card:nth-child(2) .resource-icon { background: var(--teal); }
+    .resource-title h3 { margin: 0; color: var(--navy); font-size: 19px; }
+    .resource-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 0; margin: 0; list-style: none; }
+    .resource-card li { display: flex; align-items: flex-start; gap: 8px; color: #566b78; font-size: 12px; }
+    .resource-card li::before { content: "✓"; color: var(--teal); font-weight: 900; }
+    .resource-note { margin-top: 20px; padding: 16px 18px; border-left: 3px solid var(--orange); border-radius: 0 12px 12px 0; color: #637681; background: #fff8ee; font-size: 12px; }
+    .impact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .impact-card { padding: 25px; border-radius: 18px; background: var(--navy); color: white; }
+    .impact-card:nth-child(2) { background: var(--teal); }
+    .impact-card:nth-child(3) { color: var(--navy); background: #ffe8c8; }
+    .impact-card .impact-number { display: block; margin-bottom: 5px; font-size: 33px; font-weight: 900; letter-spacing: -1px; }
+    .impact-card p { margin: 0; font-size: 12px; opacity: .86; }
+    .impact-caption { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
+    .rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .rule { display: flex; gap: 13px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .rule-icon { flex: 0 0 37px; width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; color: var(--teal); background: var(--teal-light); font-size: 17px; }
+    .rule h3 { margin: 0 0 5px; color: var(--navy); font-size: 13px; }
+    .rule p { margin: 0; color: var(--muted); font-size: 11px; }
+    .contact-section { padding: 78px 0; background: linear-gradient(135deg, #102a43, #174a62); color: white; }
+    .contact-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 50px; align-items: center; }
+    .contact-section .eyebrow { color: #aee4df; }
+    .contact-section h2 { color: white; }
+    .contact-section p { max-width: 540px; color: #d2e0e8; font-size: 14px; }
+    .contact-points { display: grid; gap: 12px; margin-top: 24px; color: #e3eff4; font-size: 12px; }
+    .contact-points span { display: flex; gap: 10px; align-items: center; }
+    .interest-form { padding: 26px; border-radius: 20px; background: white; color: var(--ink); }
+    .interest-form h3 { margin-bottom: 5px; color: var(--navy); font-size: 19px; }
+    .interest-form > p { margin-bottom: 18px; color: var(--muted); font-size: 11px; }
+    .interest-form label { display: block; margin: 12px 0 6px; color: var(--navy); font-size: 11px; font-weight: 800; }
+    .interest-form input, .interest-form select { width: 100%; padding: 11px 12px; border: 1px solid #d9e3e8; border-radius: 10px; outline: none; color: var(--ink); background: #fbfdfe; font-size: 12px; }
+    .interest-form button { width: 100%; margin-top: 16px; }
+    .form-message { display: none; margin-top: 12px; padding: 11px; border-radius: 10px; color: #176047; background: #e7f6ef; font-size: 11px; }
+    .form-message.show { display: block; }
+    footer { padding: 24px 0; color: #8797a1; background: #0b2032; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer-inner strong { color: white; }
+    .back-top { color: #bce3df; font-weight: 800; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 13px; font-size: 11px; }
+      .hero-grid { gap: 24px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+      .rules-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, 540px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 16px 22px 20px; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 15px 25px rgba(16,42,67,.08); }
+      .nav-links.open { display: grid; gap: 15px; }
+      .hero { padding: 55px 0 60px; }
+      .hero-grid, .problem-grid, .activity-wrap, .contact-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 330px; margin-top: 10px; }
+      .art-card { padding: 16px; }
+      .screen-content { min-height: 190px; padding: 11px; }
+      .float-tag.one { right: -4px; top: 10px; }
+      .float-tag.two { left: -7px; bottom: 0; }
+      .section { padding: 61px 0; }
+      .problem-list { grid-template-columns: 1fr 1fr; }
+      .solution-banner { grid-template-columns: 1fr; }
+      .solution-symbol { width: 58px; height: 58px; }
+      .course-grid, .resources-grid, .impact { grid-template-columns: 1fr; }
+      .course p { min-height: auto; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .contact-grid { gap: 28px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: 42px; }
+      .problem-list, .resource-card ul { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .generator { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Conecta y Aprende, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h6"/></svg>
+        </span>
+        <span>Conecta y Aprende<small>Aula Digital Comunitaria</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#propuesta">La propuesta</a>
+        <a href="#talleres">Talleres</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#impacto">Impacto</a>
+      </nav>
+      <a class="nav-cta" href="#participar">Conocer cómo participar <span aria-hidden="true">→</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Tecnología al alcance de todos</p>
+          <h1>Aprender tecnología también debe ser <span>para todos.</span></h1>
+          <p class="hero-copy">Conecta y Aprende es una propuesta para acercar las computadoras, internet y la inteligencia artificial a personas que necesitan orientación para estudiar, trabajar y desenvolverse mejor en el mundo digital.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#propuesta">Conocer la propuesta <span aria-hidden="true">↓</span></a>
+            <a class="btn secondary" href="#actividad">Probar una actividad</a>
+          </div>
+          <p class="hero-note">Una iniciativa comunitaria pensada para comenzar poco a poco y crecer según las necesidades de las personas.</p>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un espacio de aprendizaje digital">
+          <div class="art-card">
+            <div class="art-screen">
+              <div class="screen-top"><i></i><i></i><i></i></div>
+              <div class="screen-content">
+                <div class="screen-panel primary">
+                  <div><div class="screen-line short"></div><div class="screen-line"></div><div class="screen-line short"></div></div>
+                  <div class="screen-chip">✦</div>
+                </div>
+                <div class="screen-tile"><b>⌨</b>Computación</div>
+                <div class="screen-tile"><b>✧</b>Inteligencia artificial</div>
+              </div>
+            </div>
+            <div class="art-caption"><span>Un lugar para aprender haciendo</span><span>● Conocimiento compartido</span></div>
+          </div>
+          <div class="float-tag one"><b>⌁</b> Acceso a internet</div>
+          <div class="float-tag two"><b>✦</b> Aprendizaje acompañado</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="propuesta">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">¿Por qué hace falta?</p>
+          <h2>La tecnología avanza, pero no todos pueden seguir el mismo ritmo</h2>
+          <p>Muchas actividades requieren conexión, dispositivos y conocimientos digitales. Cuando falta alguno de estos elementos, estudiar, buscar empleo o realizar trámites se vuelve más difícil.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card">
+            <div class="icon-large">⌁</div>
+            <h3>La brecha digital no es solamente no tener internet.</h3>
+            <p>También ocurre cuando una persona tiene un celular o una computadora, pero no sabe cómo aprovecharlos, no puede pagar una conexión estable o no cuenta con alguien que le explique cómo utilizar las herramientas.</p>
+          </article>
+          <div class="problem-list">
+            <article class="mini-card"><span class="mini-icon">⌂</span><h3>Acceso limitado</h3><p>Hay hogares y comunidades donde faltan equipos o una conexión estable.</p></article>
+            <article class="mini-card"><span class="mini-icon">▤</span><h3>Falta de orientación</h3><p>No todas las personas han tenido la oportunidad de aprender a usar programas y servicios digitales.</p></article>
+            <article class="mini-card"><span class="mini-icon">◷</span><h3>Menos oportunidades</h3><p>La falta de práctica puede dificultar tareas escolares, trámites y búsqueda de empleo.</p></article>
+            <article class="mini-card"><span class="mini-icon">✧</span><h3>Desventaja ante la IA</h3><p>Quienes no conocen estas herramientas pueden quedarse fuera de nuevas formas de aprender y trabajar.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solucion">
+      <div class="container">
+        <div class="solution-banner">
+          <div>
+            <p class="eyebrow">La solución que proponemos</p>
+            <h3>Un aula pequeña, útil y abierta a la comunidad</h3>
+            <p>La idea es habilitar un espacio en una escuela, biblioteca o centro comunitario. Allí las personas podrán utilizar computadoras, conectarse a internet y recibir apoyo para aprender con actividades relacionadas con sus necesidades reales.</p>
+          </div>
+          <div class="solution-symbol" aria-hidden="true">⌘</div>
+        </div>
+        <div style="height:30px"></div>
+        <div class="section-head" style="margin-bottom:28px">
+          <p class="eyebrow">¿Cómo funcionaría?</p>
+          <h2>Aprender paso a paso</h2>
+          <p>El aula comenzaría con recursos básicos y horarios organizados. No se necesita empezar con un laboratorio grande para ofrecer una ayuda útil.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Inscripción y orientación</h3><p>Se identifica qué necesita aprender cada participante y cuál es su nivel de conocimiento.</p></article>
+          <article class="step"><h3>Práctica con equipos</h3><p>Se realizan ejercicios con computadoras, internet y programas de uso cotidiano.</p></article>
+          <article class="step"><h3>Uso de la inteligencia artificial</h3><p>Se aprende a hacer preguntas, revisar las respuestas y utilizar la IA con responsabilidad.</p></article>
+          <article class="step"><h3>Seguimiento</h3><p>Se revisa lo aprendido y se proponen nuevas actividades según las dificultades del grupo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="talleres">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Actividades del aula</p>
+          <h2>Talleres que sirven para la vida diaria</h2>
+          <p>Las actividades se pueden adaptar a estudiantes, jóvenes que buscan empleo, adultos y personas que necesitan reforzar sus conocimientos.</p>
+        </div>
+        <div class="course-toolbar">
+          <strong style="color:var(--navy);font-size:13px">Explora los temas</strong>
+          <div class="filter-group" role="group" aria-label="Filtrar talleres">
+            <button class="filter-btn active" data-filter="todos" aria-pressed="true">Todos</button>
+            <button class="filter-btn" data-filter="basico" aria-pressed="false">Computación</button>
+            <button class="filter-btn" data-filter="ia" aria-pressed="false">Inteligencia artificial</button>
+            <button class="filter-btn" data-filter="laboral" aria-pressed="false">Trabajo y estudio</button>
+          </div>
+        </div>
+        <div class="course-grid" id="courseGrid">
+          <article class="course" data-category="basico"><div class="course-icon">⌨</div><span class="course-tag">Computación básica</span><h3>Primeros pasos con la computadora</h3><p>Conocer el teclado, el ratón, las carpetas, los archivos y las funciones principales del equipo.</p><div class="course-meta"><span>Desde cero</span><span>Práctico</span></div></article>
+          <article class="course" data-category="basico"><div class="course-icon">◎</div><span class="course-tag">Internet seguro</span><h3>Buscar información y navegar</h3><p>Aprender a realizar búsquedas, reconocer páginas confiables y cuidar los datos personales.</p><div class="course-meta"><span>Uso cotidiano</span><span>Seguridad</span></div></article>
+          <article class="course" data-category="ia"><div class="course-icon">✧</div><span class="course-tag">Inteligencia artificial</span><h3>Conocer y utilizar la IA</h3><p>Practicar cómo hacer preguntas claras, pedir explicaciones y comprobar si una respuesta es correcta.</p><div class="course-meta"><span>Con ejemplos</span><span>Uso responsable</span></div></article>
+          <article class="course" data-category="laboral"><div class="course-icon">▤</div><span class="course-tag">Estudio</span><h3>Documentos y presentaciones</h3><p>Preparar tareas, cartas, hojas de cálculo y presentaciones con herramientas digitales.</p><div class="course-meta"><span>Práctica guiada</span><span>Escolar</span></div></article>
+          <article class="course" data-category="laboral"><div class="course-icon">▣</div><span class="course-tag">Empleo</span><h3>Herramientas para buscar trabajo</h3><p>Crear un currículum sencillo, utilizar el correo electrónico y completar formularios en línea.</p><div class="course-meta"><span>Aplicación real</span><span>Laboral</span></div></article>
+          <article class="course" data-category="ia"><div class="course-icon">☑</div><span class="course-tag">Pensamiento crítico</span><h3>Verificar antes de compartir</h3><p>Comparar información, detectar errores y no confiar automáticamente en todo lo que produce una IA.</p><div class="course-meta"><span>Ciudadanía digital</span><span>Responsabilidad</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="actividad">
+      <div class="container activity-wrap">
+        <div class="activity-intro">
+          <p class="eyebrow">Pequeña demostración</p>
+          <h3>Aprender a preguntarle mejor a una herramienta de IA</h3>
+          <p>Una parte del aula será enseñar que no basta con escribir cualquier cosa. Mientras más clara sea la pregunta, más útil puede ser la respuesta. Prueba este ejemplo para ver cómo se puede preparar una instrucción.</p>
+          <div class="tip"><span>✦</span><span><b>Importante:</b> esta demostración no se conecta a una IA real. Crea un ejemplo de pregunta para practicar cómo dar instrucciones claras y revisar las respuestas.</span></div>
+        </div>
+        <div class="generator">
+          <label for="topic">¿Sobre qué tema necesitas ayuda?</label>
+          <input id="topic" type="text" maxlength="100" placeholder="Ejemplo: cómo hacer una hoja de vida">
+          <label for="purpose">¿Qué necesitas que haga la herramienta?</label>
+          <select id="purpose">
+            <option value="Explícame el tema paso a paso, con palabras sencillas y un ejemplo.">Que me explique el tema</option>
+            <option value="Ayúdame a organizar las ideas en una lista clara y ordenada.">Que organice mis ideas</option>
+            <option value="Hazme preguntas para practicar y comprobar lo que aprendí.">Que me ayude a practicar</option>
+            <option value="Dame un ejemplo y explícame cómo puedo hacerlo por mi cuenta.">Que me muestre un ejemplo</option>
+          </select>
+          <button class="btn" id="buildPrompt" type="button">Crear ejemplo de pregunta <span aria-hidden="true">→</span></button>
+          <div class="output" id="promptOutput" aria-live="polite">
+            <strong>Ejemplo de instrucción</strong>
+            <p id="promptText"></p>
+            <button class="small-btn" id="copyPrompt" type="button">Copiar texto</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="recursos">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Lo que se necesita</p>
+          <h2>Recursos para poner el aula en funcionamiento</h2>
+          <p>Para iniciar se propone un espacio sencillo con equipos compartidos. Los recursos se pueden conseguir por etapas, según el presupuesto y los apoyos disponibles.</p>
+        </div>
+        <div class="resources-grid">
+          <article class="resource-card">
+            <div class="resource-title"><span class="resource-icon">▣</span><h3>Hardware y materiales</h3></div>
+            <ul>
+              <li>6 computadoras o laptops</li>
+              <li>Router y conexión a internet</li>
+              <li>Mesas y sillas adecuadas</li>
+              <li>Audífonos para actividades</li>
+              <li>Regletas y protectores eléctricos</li>
+              <li>Proyector o pantalla (opcional)</li>
+              <li>Impresora (si hay presupuesto)</li>
+              <li>Mantenimiento y limpieza</li>
+            </ul>
+          </article>
+          <article class="resource-card">
+            <div class="resource-title"><span class="resource-icon">⌘</span><h3>Software y servicios</h3></div>
+            <ul>
+              <li>Sistema operativo actualizado</li>
+              <li>Navegador de internet</li>
+              <li>Procesador de texto y hojas de cálculo</li>
+              <li>Lector de archivos PDF</li>
+              <li>Plataformas educativas</li>
+              <li>Herramientas de IA con acceso gratuito, cuando esté disponible</li>
+              <li>Antivirus o protección integrada</li>
+              <li>Recursos de accesibilidad</li>
+            </ul>
+          </article>
+        </div>
+        <div class="resource-note">La cantidad de seis equipos es una meta inicial de la propuesta, no una infraestructura que ya esté instalada. Antes de iniciar se deben verificar el espacio, la conexión, la electricidad, el presupuesto y las personas que apoyarán los talleres.</div>
+      </div>
+    </section>
+
+    <section class="section" id="impacto">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Resultados que buscamos</p>
+          <h2>Que las personas ganen confianza al usar la tecnología</h2>
+          <p>El éxito no se mediría solamente por la cantidad de computadoras, sino por lo que los participantes logren hacer después de cada taller.</p>
+        </div>
+        <div class="impact">
+          <article class="impact-card"><span class="impact-number">Más acceso</span><p>Un lugar cercano donde utilizar equipos y conectarse a internet para actividades educativas y prácticas.</p></article>
+          <article class="impact-card"><span class="impact-number">Más habilidades</span><p>Personas capaces de preparar documentos, buscar información y completar tareas digitales.</p></article>
+          <article class="impact-card"><span class="impact-number">Mejor criterio</span><p>Participantes que sepan utilizar la IA como apoyo y revisar la información antes de confiar en ella.</p></article>
+        </div>
+        <p class="impact-caption">Estos son resultados esperados de la propuesta. Se podrían evaluar con ejercicios prácticos, asistencia a los talleres y opiniones de los participantes.</p>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Uso responsable</p>
+          <h2>La tecnología ayuda, pero hay que saber utilizarla</h2>
+          <p>En el aula también se enseñarían hábitos para proteger la información y aprovechar la inteligencia artificial sin depender completamente de ella.</p>
+        </div>
+        <div class="rules-grid">
+          <article class="rule"><span class="rule-icon">🔒</span><div><h3>Proteger los datos</h3><p>No compartir contraseñas, documentos privados ni información personal en páginas desconocidas.</p></div></article>
+          <article class="rule"><span class="rule-icon">✓</span><div><h3>Comprobar la información</h3><p>Contrastar las respuestas de la IA con fuentes confiables, porque puede equivocarse.</p></div></article>
+          <article class="rule"><span class="rule-icon">♧</span><div><h3>Aprender, no copiar</h3><p>Usar las herramientas para entender y practicar, no para reemplazar el esfuerzo propio.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="participar">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Conecta y Aprende</p>
+          <h2>Una oportunidad para aprender algo nuevo y compartirlo con los demás.</h2>
+          <p>La propuesta puede comenzar en una escuela, biblioteca o centro comunitario que cuente con un espacio disponible. La participación de instructores, voluntarios y aliados ayudaría a mantener las actividades.</p>
+          <div class="contact-points">
+            <span>✓ Clases prácticas y acompañamiento</span>
+            <span>✓ Actividades para distintos niveles</span>
+            <span>✓ Uso de tecnología con responsabilidad</span>
+          </div>
+        </div>
+        <form class="interest-form" id="interestForm">
+          <h3>Expresa tu interés</h3>
+          <p>Formulario de demostración para el prototipo del proyecto.</p>
+          <label for="personName">Nombre</label>
+          <input id="personName" name="personName" type="text" placeholder="Escribe tu nombre" required maxlength="70">
+          <label for="interestArea">¿Qué te gustaría aprender?</label>
+          <select id="interestArea" name="interestArea" required>
+            <option value="">Selecciona un tema</option>
+            <option>Computación básica</option>
+            <option>Uso de internet</option>
+            <option>Inteligencia artificial</option>
+            <option>Herramientas para estudiar o trabajar</option>
+          </select>
+          <button class="btn" type="submit">Enviar interés <span aria-hidden="true">→</span></button>
+          <div class="form-message" id="formMessage" role="status">¡Gracias! Este formulario es una demostración del prototipo. No envía ni almacena tus datos.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Conecta y Aprende</strong> · Propuesta de Aula Digital Comunitaria</div>
+      <div>Proyecto académico · Segunda parte: Luis Benítez</div>
+      <a class="back-top" href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const courses = document.querySelectorAll('.course');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        courses.forEach(course => {
+          course.hidden = filter !== 'todos' && course.dataset.category !== filter;
+        });
+      });
+    });
+
+    const buildPrompt = document.getElementById('buildPrompt');
+    const topicInput = document.getElementById('topic');
+    const purposeSelect = document.getElementById('purpose');
+    const promptOutput = document.getElementById('promptOutput');
+    const promptText = document.getElementById('promptText');
+
+    buildPrompt.addEventListener('click', () => {
+      const topic = topicInput.value.trim();
+      if (!topic) {
+        topicInput.focus();
+        topicInput.setCustomValidity('Escribe primero un tema.');
+        topicInput.reportValidity();
+        return;
+      }
+      topicInput.setCustomValidity('');
+      promptText.textContent = `Necesito ayuda con el siguiente tema: ${topic}. ${purposeSelect.value} Utiliza un lenguaje sencillo y no inventes datos. Si algo no está claro, indícalo y dime cómo puedo verificar la información.`;
+      promptOutput.classList.add('show');
+    });
+
+    document.getElementById('copyPrompt').addEventListener('click', async () => {
+      const text = promptText.textContent;
+      const copyButton = document.getElementById('copyPrompt');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyButton.textContent = 'Copiado';
+      } catch (error) {
+        copyButton.textContent = 'Selecciona y copia el texto';
+      }
+    });
+
+    document.getElementById('interestForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('formMessage').classList.add('show');
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
